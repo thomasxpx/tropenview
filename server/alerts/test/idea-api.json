@@ -1,0 +1,27 @@
+{
+ "id": 24115568,
+ "uuid": "tFDUEJ8G",
+ "name": "BITCOIN: Pullback While Major Triangle-Fractal is Still Intact!",
+ "created_at": "2026-11-17T13:33:31.801413Z",
+ "chart_url": "/chart/BTCUSD/tFDUEJ8G-BITCOIN-Pullback-While-Major-Triangle-Fractal-is-Still-Intact/",
+ "created_timestamp": 1794922411.0,
+ "direction": 0,
+ "is_public": true,
+ "interval": "1M",
+ "user": {
+  "id": 5018240,
+  "avatars": {
+   "small": "https://s3.tradingview.com/userpics/5018240-42a5.png",
+   "mid": "https://s3.tradingview.com/userpics/5018240-42a5_mid.png",
+   "big": "https://s3.tradingview.com/userpics/5018240-42a5_big.png",
+   "orig": "https://s3.tradingview.com/userpics/5018240-42a5_orig.png"
+  },
+  "username": "VincePrince",
+  "badges": [
+   {
+    "name": "pro:pro_premium_expert",
+    "verbose_name": "Ultimate"
+   }
+  ]
+ }
+}

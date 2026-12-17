@@ -1,0 +1,14 @@
+{
+  "name": "openview-lint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESLint for OpenView, installed apart from the app: typescript-eslint parses with the classic TypeScript (< 6.1), the app is compiled with TypeScript 7, and one node_modules cannot hold both as 'typescript'.",
+  "type": "module",
+  "devDependencies": {
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}

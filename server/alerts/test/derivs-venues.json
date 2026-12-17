@@ -1,0 +1,216 @@
+{
+ "_note": "Answers of the four venues for BTC, captured from their public APIs (trimmed to the rows the tests read).",
+ "binance": {
+  "premiumIndex": {
+   "symbol": "BTCUSDT",
+   "markPrice": "61619.89287681",
+   "indexPrice": "61659.40652174",
+   "estimatedSettlePrice": "61715.75676870",
+   "lastFundingRate": "0.00004870",
+   "interestRate": "0.00010000",
+   "nextFundingTime": 1795420800000,
+   "time": 1795414834000
+  },
+  "openInterest": {
+   "symbol": "BTCUSDT",
+   "openInterest": "92231.575",
+   "time": 1795414829671
+  },
+  "openInterestHist": [
+   {
+    "symbol": "BTCUSDT",
+    "sumOpenInterest": "91427.94600000",
+    "sumOpenInterestValue": "5597045141.02260000",
+    "CMCCirculatingSupply": "20115987.00000000",
+    "timestamp": 1795410000000
+   },
+   {
+    "symbol": "BTCUSDT",
+    "sumOpenInterest": "92146.17900000",
+    "sumOpenInterestValue": "5681501324.31687100",
+    "CMCCirculatingSupply": "20115987.00000000",
+    "timestamp": 1795413600000
+   }
+  ],
+  "globalLongShortAccountRatio": [
+   {
+    "symbol": "BTCUSDT",
+    "longAccount": "0.6750",
+    "longShortRatio": "2.0769",
+    "shortAccount": "0.3250",
+    "timestamp": 1795413600000
+   }
+  ],
+  "topLongShortPositionRatio": [
+   {
+    "symbol": "BTCUSDT",
+    "longAccount": "0.6292",
+    "longShortRatio": "1.6970",
+    "shortAccount": "0.3708",
+    "timestamp": 1795413600000
+   }
+  ],
+  "fundingInfo": [
+   {
+    "symbol": "GTCUSDT",
+    "adjustedFundingRateCap": "0.02000000",
+    "adjustedFundingRateFloor": "-0.02000000",
+    "fundingIntervalHours": 4,
+    "disclaimer": false,
+    "updateTime": 1791950460152
+   },
+   {
+    "symbol": "LPTUSDT",
+    "adjustedFundingRateCap": "0.02000000",
+    "adjustedFundingRateFloor": "-0.02000000",
+    "fundingIntervalHours": 4,
+    "disclaimer": false,
+    "updateTime": 1791950460152
+   }
+  ],
+  "unknown": {
+   "code": -1121,
+   "msg": "Invalid symbol."
+  }
+ },
+ "bybit": {
+  "tickers": {
+   "retCode": 0,
+   "retMsg": "OK",
+   "result": {
+    "category": "linear",
+    "list": [
+     {
+      "symbol": "BTCUSDT",
+      "lastPrice": "61623.00",
+      "indexPrice": "61656.40",
+      "markPrice": "61628.90",
+      "prevPrice24h": "59070.60",
+      "price24hPcnt": "0.043209",
+      "highPrice24h": "61945.00",
+      "lowPrice24h": "58940.40",
+      "prevPrice1h": "61321.90",
+      "openInterest": "67913.564",
+      "openInterestValue": "4185438244.40",
+      "singleOpenInterest": "33956.782",
+      "singleOpenInterestValue": "2092719122.20",
+      "turnover24h": "5372467171.9948",
+      "volume24h": "88395.0900",
+      "fundingRate": "0.000051",
+      "nextFundingTime": "1795420800000",
+      "predictedDeliveryPrice": "",
+      "basisRate": "",
+      "deliveryFeeRate": "",
+      "deliveryTime": "0",
+      "ask1Size": "2.711",
+      "bid1Price": "61622.80",
+      "ask1Price": "61622.90",
+      "bid1Size": "0.522",
+      "basis": "",
+      "preOpenPrice": "",
+      "preQty": "",
+      "curPreListingPhase": "",
+      "fundingIntervalHour": "8",
+      "basisRateYear": "",
+      "fundingCap": "0.00333"
+     }
+    ]
+   },
+   "retExtInfo": {},
+   "time": 1795414837983
+  },
+  "openInterest": {
+   "retCode": 0,
+   "retMsg": "OK",
+   "result": {
+    "symbol": "BTCUSDT",
+    "category": "linear",
+    "list": [
+     {
+      "openInterest": "67898.08300000",
+      "singleOpenInterest": "33949.042",
+      "timestamp": "1795413600000"
+     },
+     {
+      "openInterest": "68125.42900000",
+      "singleOpenInterest": "34062.715",
+      "timestamp": "1795410000000"
+     }
+    ],
+    "nextPageCursor": "lastid%3D23534356%26lasttime%3D1795410000"
+   },
+   "retExtInfo": {},
+   "time": 1795415380447
+  },
+  "accountRatio": {
+   "retCode": 0,
+   "retMsg": "OK",
+   "result": {
+    "list": [
+     {
+      "symbol": "BTCUSDT",
+      "buyRatio": "0.7009",
+      "sellRatio": "0.2991",
+      "timestamp": "1795413600000"
+     }
+    ],
+    "nextPageCursor": "lastid%3D0%26lasttime%3D1795413600"
+   },
+   "retExtInfo": {},
+   "time": 1795414838679
+  },
+  "unknown": {
+   "retCode": 10001,
+   "retMsg": "params error: symbol invalid",
+   "result": {},
+   "retExtInfo": {},
+   "time": 1795415378271
+  }
+ },
+ "okx": {
+  "openInterest": {
+   "code": "0",
+   "data": [
+    {
+     "instId": "BTC-USDT-SWAP",
+     "instType": "SWAP",
+     "oi": "3207042.72000001322",
+     "oiCcy": "32070.4272000001322",
+     "oiUsd": "1976413838.18256814712906",
+     "ts": "1795414839418"
+    }
+   ],
+   "msg": ""
+  },
+  "fundingRate": {
+   "code": "0",
+   "data": [
+    {
+     "formulaType": "withRate",
+     "fundingRate": "0.0000236563949623",
+     "fundingTime": "1795420800000",
+     "impactValue": "20000.0000000000000000",
+     "instId": "BTC-USDT-SWAP",
+     "instType": "SWAP",
+     "interestRate": "0.0001000000000000",
+     "maxFundingRate": "0.00375",
+     "method": "current_period",
+     "minFundingRate": "-0.00375",
+     "nextFundingRate": "",
+     "nextFundingTime": "1795449600000",
+     "premium": "-0.0005157389582398",
+     "prevFundingTime": "1795392000000",
+     "settFundingRate": "0.0000151578247325",
+     "settState": "settled",
+     "ts": "1795414819661"
+    }
+   ],
+   "msg": ""
+  },
+  "unknown": {
+   "code": "51001",
+   "data": [],
+   "msg": "Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  }
+ }
+}

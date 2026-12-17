@@ -1,0 +1,2638 @@
+@import "tailwindcss";
+
+/*
+ * TradingView dark theme tokens, taken from ref/tv (css-vars.json and pixel
+ * samples of the reference shots): black surfaces, #131313 popups, #222 gaps
+ * and hover fills, #303030 borders and pressed fills, #B8B8B8 text.
+ */
+@theme {
+  --color-tv-bg: #000000;
+  --color-tv-panel: #131313;
+  --color-tv-line: #222222;
+  --color-tv-hover: #222222;
+  --color-tv-active: #303030;
+  --color-tv-border: #303030;
+  --color-tv-divider: #464646;
+  --color-tv-field: #555555;
+  --color-tv-text: #dbdbdb;
+  --color-tv-dim: #b8b8b8;
+  --color-tv-muted: #8c8c8c;
+  --color-tv-faint: #636363;
+  --color-tv-white: #f2f2f2;
+  --color-tv-accent: #2962ff;
+  --color-tv-accent-hover: #1e53e5;
+  --color-tv-select: #142e61;
+  --color-tv-up: #089981;
+  --color-tv-down: #f23645;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-tv-bg);
+    color: var(--color-tv-dim);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.3;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-tv-accent);
+    outline-offset: -2px;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Thin dark scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #464646 transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #464646;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555555;
+  }
+}
+
+/* Component classes sit below utilities, so md:hidden and friends still apply to them. */
+@layer components {
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tv-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.tv-icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Top toolbar buttons: a 38px tall hit area whose hover fill is a rounded
+ * rectangle 2px shorter at the top and bottom, as on TradingView.
+ */
+.tv-tb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 5px;
+  color: var(--color-tv-dim);
+  font-size: 14px;
+  white-space: nowrap;
+  user-select: none;
+  isolation: isolate;
+}
+.tv-tb::before {
+  content: '';
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+  border-radius: 8px;
+  background: transparent;
+  transition: background-color 0.06s ease;
+}
+.tv-tb:hover:not(:disabled)::before {
+  background: var(--color-tv-hover);
+}
+.tv-tb:active:not(:disabled)::before,
+.tv-tb[data-pressed='true']::before {
+  background: var(--color-tv-active);
+}
+.tv-tb:disabled {
+  opacity: 0.5;
+}
+/* The chosen interval and other switched-on toolbar buttons: the neutral pill of the active drawing tool
+   (ref/tv/shots/55: "W" on a grey pill; the left toolbar's active tool is rgb(48, 48, 48) in the dark theme). */
+.tv-tb[data-active='true'] {
+  color: var(--color-tv-white);
+}
+.tv-tb[data-active='true']::before {
+  background: var(--color-tv-active);
+}
+.tv-tb-text {
+  padding: 0 10px 0 5px;
+}
+.tv-tb-narrow {
+  min-width: 24px;
+  padding: 0;
+}
+
+/* Pill buttons of the toolbar (symbol, Trade). */
+.tv-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--color-tv-active);
+  color: var(--color-tv-dim);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.tv-pill:hover {
+  background: #3d3d3d;
+}
+
+/* Generic 28px button used in panels, legends and the bottom bar. */
+.tv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  border-radius: 6px;
+  color: var(--color-tv-dim);
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 0.06s ease;
+}
+.tv-btn:hover:not(:disabled) {
+  background: var(--color-tv-hover);
+}
+.tv-btn:active:not(:disabled),
+.tv-btn[data-pressed='true'] {
+  background: var(--color-tv-active);
+}
+.tv-btn:disabled {
+  color: var(--color-tv-faint);
+}
+.tv-btn[data-active='true'] {
+  color: var(--color-tv-accent);
+}
+
+.tv-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--color-tv-dim);
+  transition: background-color 0.06s ease;
+}
+.tv-icon-btn:hover {
+  background: var(--color-tv-hover);
+}
+.tv-icon-btn:active {
+  background: var(--color-tv-active);
+}
+
+.tv-sep {
+  flex: none;
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--color-tv-border);
+}
+
+/* Buttons of the left drawing toolbar and the right widget bar. */
+.tv-rail-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--color-tv-dim);
+  isolation: isolate;
+}
+.tv-rail-btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 8px;
+  background: transparent;
+}
+.tv-rail-btn:hover::before {
+  background: var(--color-tv-hover);
+}
+.tv-rail-btn[data-active='true']::before,
+.tv-rail-btn:active::before {
+  background: var(--color-tv-active);
+}
+.tv-rail-btn[data-on='true'] {
+  color: var(--color-tv-accent);
+}
+
+/* Menus */
+.tv-menu {
+  z-index: 100;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--color-tv-panel);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  font-size: 14px;
+  color: var(--color-tv-dim);
+}
+
+.tv-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--color-tv-dim);
+}
+.tv-menu-item:hover:not(:disabled) {
+  background: var(--color-tv-hover);
+}
+.tv-menu-item:active:not(:disabled) {
+  background: var(--color-tv-active);
+}
+.tv-menu-item:disabled {
+  color: var(--color-tv-faint);
+}
+.tv-menu-item[data-active='true'] {
+  background: var(--color-tv-white);
+  color: #000;
+}
+.tv-menu-item[data-active='true'] .tv-menu-hint {
+  color: #555;
+}
+.tv-menu-item[data-danger='true'] {
+  color: var(--color-tv-down);
+}
+.tv-menu-tall .tv-menu-item {
+  min-height: 40px;
+}
+.tv-menu-hint {
+  flex: none;
+  padding-left: 16px;
+  font-size: 12px;
+  color: var(--color-tv-faint);
+}
+/* A drawing's context and "more" menus (ref/tv/auth 58, 41): icon at 8px, label at 40px, the
+   shortcut 20px from the edge and 10px from the label. */
+.tv-menu-ctx .tv-menu-item {
+  gap: 4px;
+  padding-left: 2px;
+  padding-right: 14px;
+}
+.tv-menu-ctx .tv-menu-hint {
+  padding-left: 6px;
+}
+
+/* The main-series menu: TradingView's `.label` starts 2px inside its cell and a row's content is 365px at most. */
+.tv-menu-series .tv-menu-item > span.min-w-0 {
+  max-width: 359px;
+  padding-left: 2px;
+  text-overflow: clip;
+}
+
+.tv-menu-sep {
+  height: 1px;
+  margin: 6px -6px;
+  background: var(--color-tv-border);
+}
+
+.tv-menu-label {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--color-tv-muted);
+}
+
+/* Watchlist and details: TradingView's own rules, read from its CSS bundles (32358 rows, sections and
+   table header; 19775 flag markers; 31018 colour dots; 70885/61262 widget header; 69839 logos;
+   the details pane from the bundles of P8NAlUXf ... FJlcTEiQ), with the dark theme's values. */
+.tv-logo {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #222;
+  color: #636363;
+  font-weight: 700;
+  line-height: 16px;
+}
+.tv-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tv-wl-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 48px;
+  padding: 0 16px;
+}
+.tv-wl-head-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+}
+.tv-wl-name {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  height: 34px;
+  margin-left: -8px;
+  padding: 0 5px 0 8px;
+  gap: 7px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #b8b8b8;
+}
+.tv-wl-name:hover,
+.tv-wl-name[data-open] {
+  background: var(--color-tv-hover);
+}
+.tv-wl-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  color: var(--color-tv-dim);
+}
+.tv-wl-btn::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 8px;
+}
+.tv-wl-btn > * {
+  position: relative;
+}
+button.tv-wl-btn:hover::before,
+.tv-wl-btn[data-open]::before {
+  background: var(--color-tv-hover);
+}
+
+/* Table header: 27px cells over a 1px line; the labels end 4px before the values. */
+.tv-wl-cols {
+  position: relative;
+  display: flex;
+  flex: none;
+  border-bottom: 1px solid #303030;
+  font-size: 14px;
+  line-height: 18px;
+  color: #8c8c8c;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.tv-wl-cols-flag {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: center;
+  width: 12px;
+  height: 26px;
+  color: #464646;
+}
+.tv-wl-cols-flag svg {
+  width: 12px;
+  height: 13px;
+}
+.tv-wl-cols-flag:hover {
+  color: #636363;
+}
+/* "Open list…": TradingView's watchlists dialog (bundle `show-watchlists-dialog`). Titles are 41px
+   (`container-Uodaf4a2` 8px 20px 4px 34px around an 11px/16px label, `title-fE7Oo5O3`), rows 32px
+   (`container-w1dmEJn9`: 4px 8px, 6px corners, 14px/18px); the open list sits on #f2f2f2 in black. */
+.tv-wld-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 6px;
+}
+.tv-wld-title {
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  height: 41px;
+  padding: 8px 20px 4px 34px;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #8c8c8c;
+  cursor: default;
+}
+.tv-wld-title > span:first-child {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tv-wld-title-second {
+  margin-left: 24px;
+  padding-right: 80px;
+  text-align: end;
+}
+.tv-wld-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 18px;
+  color: #b8b8b8;
+  font-feature-settings: 'tnum' on, 'lnum' on;
+  cursor: default;
+  outline: none;
+}
+.tv-wld-row[data-current] {
+  background: #f2f2f2;
+  color: #000;
+}
+.tv-wld-plug {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.tv-wld-flag {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+}
+.tv-wld-name {
+  margin-right: auto;
+  margin-left: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tv-wld-name.tv-wld-name-flag {
+  margin-left: 0;
+}
+.tv-wld-count {
+  flex: none;
+  width: 45px;
+  min-width: 45px;
+  margin: 0 18px 0 24px;
+  overflow: hidden;
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tv-wld-controls {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 22px);
+  gap: 2px;
+  padding: 0 2px;
+}
+/* `button-XosbEX7v`: 22px, 4px corners, grey; #464646 under the pointer. Shown with the row's hover. */
+.tv-wld-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: #808080;
+  visibility: hidden;
+}
+.tv-wld-row[data-current] .tv-wld-btn {
+  color: #000;
+}
+@media (any-hover: hover) {
+  .tv-wld-row:hover {
+    background: #222;
+  }
+  .tv-wld-row[data-current]:hover {
+    background: #f2f2f2;
+  }
+  .tv-wld-row:hover .tv-wld-btn {
+    visibility: visible;
+  }
+  .tv-wld-btn:hover {
+    background: #464646;
+    color: #b8b8b8;
+  }
+  .tv-wld-row[data-current] .tv-wld-btn:hover {
+    background: #b8b8b866;
+    color: #000;
+  }
+}
+/* No pointer to hover with: the row's buttons are always there. */
+@media (any-hover: none) {
+  .tv-wld-btn {
+    visibility: visible;
+  }
+}
+.tv-wld-row:focus-visible::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-sizing: border-box;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border: 2px solid #2962ff;
+  border-radius: 6px;
+  content: '';
+  pointer-events: none;
+}
+
+/* "Return to custom watchlist order": shown at the header's right end while the list is sorted. */
+/* (Two classes: the tooltip rule `[data-tip] { position: relative }` must not win.) */
+.tv-wl-cols > .tv-wl-sort-reset {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  color: #8c8c8c;
+}
+@media (any-hover: hover) {
+  .tv-wl-sort-reset:hover {
+    color: #b8b8b8;
+  }
+}
+.tv-wl-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  height: 27px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 3px 8px 3px 0;
+  white-space: nowrap;
+  color: #8c8c8c;
+}
+.tv-wl-col-symbol {
+  /* TradingView's header `.symbolName`: the rows' flex with 4px of padding inside it, after the 12px of the flag
+     sorter. The header is not the rows' grid: its last column keeps 8px to its right (`.lastItem`) and the rows'
+     last cell does not, so at 300px the header's Last / Chg / Chg% end at 155 / 223 / 283 and the rows' values at
+     162 / 231 / 291 (measured on ref/tv/shots/50-watchlist-row-hover.png). */
+  flex: var(--wl-symbol-flex, 1 1 80px);
+  flex-direction: row-reverse;
+  padding-left: 4px;
+}
+.tv-wl-col[data-col='last'] {
+  flex: var(--wl-last-flex, 1 1 75px);
+}
+.tv-wl-col[data-col='chg'] {
+  flex: var(--wl-chg-flex, 1 1 70px);
+}
+.tv-wl-col[data-col='chgp'] {
+  flex: var(--wl-chgp-flex, 1 0 60px);
+}
+.tv-wl-col[data-col='vol'] {
+  flex: var(--wl-vol-flex, 1 0 60px);
+}
+.tv-wl-col[data-col='ext'] {
+  flex: var(--wl-ext-flex, 1 1 50px);
+}
+.tv-wl-col-end {
+  margin-right: 8px;
+}
+.tv-wl-col-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+/* No padding on the labels: TradingView's `.last .label { padding: 0 4px }` names another module's `.label`
+   (`label-gu6r15_7`); the header's buttons are `label-ql4iq1lU` and sit at the cell's padding edge. */
+.tv-wl-col:hover .tv-wl-col-label {
+  color: #b8b8b8;
+}
+/* The sorted column is marked for five seconds after the sort is set (TradingView's `sortActivated`). */
+.tv-wl-col[data-lit] .tv-wl-col-label {
+  color: var(--color-tv-accent);
+}
+.tv-wl-sort-arrow {
+  display: inline-flex;
+  flex: none;
+  margin: 0 -3px;
+  color: var(--color-tv-accent);
+  visibility: hidden;
+}
+.tv-wl-col[data-lit] .tv-wl-sort-arrow {
+  visibility: visible;
+}
+.tv-wl-col[data-dir='desc'] .tv-wl-sort-arrow {
+  transform: scaleY(-1);
+}
+/* Column separators: a line on the hovered header, the grip 8px wide (28px without a mouse). */
+.tv-wl-resize {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 0;
+}
+.tv-wl-resize > span {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  display: none;
+  justify-content: center;
+  width: 8px;
+  height: 27px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.tv-wl-resize > span::before {
+  content: '';
+  width: 1px;
+  background: #303030;
+}
+.tv-wl-cols:hover .tv-wl-resize > span,
+.tv-wl-resize[data-active] > span {
+  display: flex;
+}
+.tv-wl-resize > span:hover::before,
+.tv-wl-resize[data-active] > span::before {
+  width: 2px;
+  background: var(--color-tv-accent);
+}
+
+/* Rows: TradingView's `.symbol` box, 29px between two 1px #222 lines in a 30px slot (the bottom
+   line lies on the top line of the next row); 14px text in #b8b8b8. */
+.tv-wl-list {
+  scrollbar-width: none;
+  overscroll-behavior: none;
+}
+.tv-wl-list::-webkit-scrollbar {
+  display: none;
+}
+.tv-wl-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: content-box;
+  height: 29px;
+  margin-bottom: -1px;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+  background-clip: content-box;
+  background-color: #000;
+  cursor: default;
+  font-size: 14px;
+  color: #b8b8b8;
+  font-variant-numeric: tabular-nums lining-nums;
+  outline: none;
+}
+.tv-wl-ind {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.tv-wl-row[data-active] .tv-wl-ind::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #8c8c8c;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.tv-wl-flag {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 15px;
+  color: #555;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.tv-wl-flag svg {
+  width: 12px;
+  height: 13px;
+}
+.tv-wl-flag[data-color] {
+  color: var(--flag);
+}
+/* TradingView's cells (bundle 32358, `.symbolName`, `.cell.last` ...): every column grows alike, the
+   symbol, Last and Chg give way in a narrow row and their text is clipped at the cell's edge, with
+   no ellipsis ("BTCUSD" of BTCUSDT at 300px, as on TradingView); Chg% and Vol never shrink. */
+.tv-wl-sym {
+  display: flex;
+  flex: var(--wl-symbol-flex, 1 1 80px);
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: 27px;
+  margin-left: 16px;
+  overflow: hidden;
+  padding: 3px 8px 3px 0;
+  line-height: 14px;
+  white-space: nowrap;
+}
+/* A description ends in an ellipsis (TradingView's `.ellipsis`). */
+.tv-wl-row[data-label='description'] .tv-wl-symtext {
+  text-overflow: ellipsis;
+}
+.tv-wl-sym .tv-logo {
+  margin-right: 6px;
+}
+.tv-wl-symtext {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.tv-wl-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  height: 27px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 3px 8px 3px 0;
+  white-space: nowrap;
+}
+.tv-wl-cell[data-col='last'] {
+  flex: var(--wl-last-flex, 1 1 75px);
+}
+.tv-wl-cell[data-col='chg'] {
+  flex: var(--wl-chg-flex, 1 1 70px);
+}
+.tv-wl-cell[data-col='chgp'] {
+  flex: var(--wl-chgp-flex, 1 0 60px);
+}
+.tv-wl-cell[data-col='vol'] {
+  flex: var(--wl-vol-flex, 1 0 60px);
+}
+/* TradingView's `prePostMarketNoPrice` cell: the extended-hours change alone. */
+.tv-wl-cell[data-col='ext'] {
+  flex: var(--wl-ext-flex, 1 1 50px);
+}
+.tv-wl-inner {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+/* The rows' last cell: TradingView gives `lastItem` (8px to the right) to the last of all the row's columns, the
+   extended-hours one, which is never shown here; the last visible cell ends at the row's edge less its 8px padding. */
+.tv-wl-cell-end {
+  margin-right: 0;
+}
+/* Tile view (table view off), TradingView's `.tileView`: 41px rows, a 24px logo, the ticker over
+   its description, the price over the change and its percentage in 12px. */
+.tv-wl-row-tile {
+  height: 41px;
+}
+.tv-wl-sym.tv-wl-sym-tile {
+  flex: 0 1 auto;
+  height: 39px;
+  margin-right: 12px;
+  padding-right: 0;
+}
+.tv-wl-tilewrap {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  min-width: 0;
+}
+.tv-wl-tilename {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  max-width: 100%;
+  min-width: 0;
+}
+.tv-wl-desc {
+  height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: #8c8c8c;
+}
+.tv-wl-tilechanges {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: 8px;
+  margin-left: auto;
+  overflow: hidden;
+  padding: 3px 8px 3px 0;
+}
+.tv-wl-flexcell {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.tv-wl-cell.tv-wl-tileitem {
+  flex: 0 1 auto;
+  height: 18px;
+  min-width: 0;
+  padding: 0;
+}
+.tv-wl-cell.tv-wl-tilechange {
+  height: 16px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.tv-wl-flexcell > .tv-wl-tileitem:first-child {
+  padding-right: 8px;
+}
+/* The first item of the list has no line above it. */
+.tv-wl-row[data-first],
+.tv-wl-sec[data-first] {
+  border-top-color: transparent;
+}
+.tv-wl-up {
+  color: #22ab94;
+}
+.tv-wl-down {
+  color: #f23645;
+}
+.tv-wl-end {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  z-index: 2;
+  display: none;
+  transform: translateY(-50%);
+}
+.tv-wl-bin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #222;
+  color: #808080;
+}
+.tv-wl-bin:hover {
+  background: #464646;
+  color: #b8b8b8;
+}
+/* With a mouse the flag and the bin belong to the row under it; without one the flags stay
+   visible and the bin sits on the chart's symbol. */
+@media (any-hover: hover) {
+  .tv-wl-row:hover {
+    background-color: #222;
+  }
+  .tv-wl-flag:not([data-color]) {
+    display: none;
+  }
+  .tv-wl-row:hover .tv-wl-flag {
+    display: flex;
+  }
+  .tv-wl-flag:hover {
+    color: #636363;
+  }
+  .tv-wl-flag[data-color]:hover {
+    color: var(--flag-hover);
+  }
+  .tv-wl-row:hover .tv-wl-end {
+    display: flex;
+  }
+}
+@media (any-hover: none) {
+  .tv-wl-row[data-active] .tv-wl-end {
+    display: flex;
+  }
+  .tv-wl-row {
+    height: 43px;
+  }
+}
+
+/* Section header: TradingView's `.separator`, a 1px line, 6px of air, then 30px, in a 36px slot.
+   It stays at the top while its rows scroll under it (stuck: without the line). */
+.tv-wl-sec {
+  position: sticky;
+  top: -1px;
+  z-index: 3;
+  box-sizing: content-box;
+  height: 30px;
+  margin-bottom: -1px;
+  padding-top: 6px;
+  border-top: 1px solid #222;
+  background: #000;
+}
+.tv-wl-sec-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px 0 42px;
+}
+.tv-wl-sec-label {
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: #8c8c8c;
+}
+.tv-wl-sec-input {
+  min-width: 0;
+  flex: 1 1 auto;
+  height: 22px;
+  margin-left: -5px;
+  padding: 0 4px;
+  border: 1px solid var(--color-tv-accent);
+  border-radius: 4px;
+  background: #000;
+  font-size: 11px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: #dbdbdb;
+  outline: none;
+}
+.tv-wl-sec-btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: #808080;
+}
+.tv-wl-sec-btn:hover {
+  background: #464646;
+  color: #b8b8b8;
+}
+.tv-wl-sec-toggle {
+  left: 14px;
+}
+/* Drag and drop in the list, TradingView's tree: the drop target is a 2px tv-blue-500 line with a ring at its start
+   (`.dropTarget-I0BgxIAo`), the preview a half-transparent tv-blue-a800 box that follows the pointer
+   (`.node-hdlSQi3Q`; a section's keeps the header's 6px of air and its 11px text). */
+.tv-wl-drop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: 2px;
+  margin-top: -1px;
+  background: #2962ff;
+  pointer-events: none;
+}
+.tv-wl-drop::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #2962ff;
+  border-radius: 5px;
+  background: #222;
+}
+.tv-wl-drag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  overflow: hidden;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.tv-wl-drag-node {
+  padding: 6px 16px;
+  background: #142e61;
+  font-size: 14px;
+  line-height: 18px;
+  color: #dbdbdb;
+}
+.tv-wl-drag-sep {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 8px 0 16px;
+  border-top: 6px solid #000;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.tv-wl-sec-remove {
+  right: 6px;
+  display: none;
+  background: #222;
+}
+@media (any-hover: hover) {
+  .tv-wl-sec:hover .tv-wl-sec-inner {
+    background: #222;
+  }
+  .tv-wl-sec:hover .tv-wl-sec-remove {
+    display: inline-flex;
+  }
+}
+@media (any-hover: none) {
+  .tv-wl-sec-remove {
+    display: inline-flex;
+    background: transparent;
+  }
+}
+
+/* TradingView's colour selector (bundle 31018, `.wrap-s6jrLbnC` ... `.hoverDot`): 16px dots; the
+   chosen one is a ring around a dot, the others show a dark centre under the pointer. In the row
+   menu each button has 6px around it and the first dot is flush with the labels (`xkk0ZmuV`). */
+.tv-wl-dots {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding-left: 36px;
+}
+.tv-flagsel {
+  display: inline-flex;
+}
+.tv-flagsel-btn {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  padding: 6px;
+  color: var(--flag);
+  cursor: pointer;
+}
+.tv-wl-dots .tv-flagsel-btn:first-child {
+  margin-left: -6px;
+}
+.tv-flagsel-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.tv-flagsel-hover {
+  display: none;
+  fill: #000;
+  opacity: 0.5;
+}
+.tv-flagsel-btn:focus-visible {
+  outline: 2px solid var(--color-tv-accent);
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+@media (any-hover: hover) {
+  .tv-flagsel-btn:hover .tv-flagsel-hover {
+    display: block;
+  }
+}
+/* The popup beside a flag that was just set (bundle 18076, `.popup-klpcs1Cv`): the selector on a
+   #555 plate with an arrow towards the flag. */
+.tv-flagpop {
+  position: fixed;
+  z-index: 1000;
+  transform: translateY(-50%);
+}
+.tv-flagpop-wrap {
+  padding: 10px 10px 10px 6px;
+}
+.tv-flagpop-sel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 4px;
+  background-color: #555;
+  box-shadow: 0 0 6px 0 #464646;
+}
+.tv-flagpop-arrow {
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 12px;
+  height: 12px;
+  overflow: hidden;
+  transform: translateY(-50%);
+}
+.tv-flagpop-arrow::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  width: 12px;
+  height: 12px;
+  background: #555;
+  box-shadow: 0 0 6px 0 #464646;
+  transform: rotate(45deg);
+}
+.tv-flagpop .tv-flagsel-btn {
+  padding: 4px;
+}
+/* The list's name typed in place of the header (TradingView's `Renamable`). */
+.tv-wl-rename {
+  width: 100%;
+  min-width: 0;
+}
+
+/* The grips: the panel's left edge and the line between the list and the details. */
+.tv-rp-grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  z-index: 30;
+  width: 6px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.tv-rp-grip:hover,
+.tv-rp-grip[data-active] {
+  background: linear-gradient(to right, transparent 2px, var(--color-tv-accent) 2px, var(--color-tv-accent) 4px, transparent 4px);
+}
+.tv-dt-grip {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: 9px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+/* Details pane */
+.tv-dt {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  cursor: default;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.tv-dt-split {
+  border-top: 4px solid #222;
+}
+.tv-dt-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 16px;
+}
+.tv-dt-title {
+  margin-right: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #b8b8b8;
+}
+.tv-dt-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.tv-dt-body::-webkit-scrollbar {
+  display: none;
+}
+.tv-dt-wrap {
+  margin-bottom: 12px;
+  padding: 0 16px;
+}
+.tv-dt-sep {
+  margin-top: 24px;
+}
+.tv-dt-main {
+  display: flex;
+  align-items: baseline;
+  font-size: 12px;
+  line-height: 22px;
+  color: #b8b8b8;
+}
+.tv-dt-linkicon {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-bottom: 2px;
+  margin-left: 2px;
+  vertical-align: bottom;
+  align-self: flex-end;
+  color: #8c8c8c;
+}
+.tv-dt-dot {
+  display: inline-block;
+  flex: none;
+  width: 3px;
+  height: 3px;
+  margin: 0 6px;
+  border-radius: 50%;
+  background: #8c8c8c;
+  align-self: center;
+}
+.tv-dt-additional {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: #8c8c8c;
+}
+.tv-dt-price {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px;
+  color: #b8b8b8;
+}
+.tv-dt-currency {
+  align-self: flex-end;
+  margin-bottom: 4px;
+  margin-left: 4px;
+  margin-right: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #b8b8b8;
+}
+.tv-dt-change {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.tv-dt-change + .tv-dt-change {
+  margin-left: 8px;
+}
+.tv-dt-up {
+  color: #22ab94;
+}
+.tv-dt-down {
+  color: #f23645;
+}
+/* TradingView's status block of the details (bundle 16121, CSS 60966 `*-FPwR3SFq`): the market's state with its
+   icon and "Last update at", and, while a pre-market, post-market or overnight session runs, that session's price
+   with its change over a second status line. */
+.tv-dt-statusrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #089981;
+}
+.tv-dt-statusrow[data-tone='pre_market'] {
+  color: #ffa726;
+}
+.tv-dt-statusrow[data-tone='post_market'] {
+  color: #2962ff;
+}
+.tv-dt-statusrow[data-tone='night'] {
+  color: #ba68c8;
+}
+.tv-dt-statusrow[data-tone='out_of_session'],
+.tv-dt-statusrow[data-tone='holiday'] {
+  color: #8c8c8c;
+}
+.tv-dt-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  line-height: 18px;
+}
+.tv-dt-lasttime {
+  font-size: 13px;
+  line-height: 18px;
+  color: #707070;
+  font-feature-settings: 'tnum' on, 'lnum' on;
+}
+.tv-dt-extprice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 12px;
+}
+.tv-dt-extvalue {
+  margin-right: 8px;
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #b8b8b8;
+  font-feature-settings: 'tnum' on, 'lnum' on;
+}
+.tv-dt-extcurrency {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.tv-dt-extchange {
+  display: inline-flex;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  font-feature-settings: 'tnum' on, 'lnum' on;
+}
+.tv-dt-voltitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: #707070;
+}
+.tv-dt-volvalue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  color: #b8b8b8;
+}
+.tv-dt-ratio {
+  width: 100%;
+  height: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #222;
+}
+.tv-dt-ratio[data-filled] {
+  background: #26c6da;
+}
+.tv-dt-ratio > span {
+  display: block;
+  box-sizing: border-box;
+  min-width: 3px;
+  max-width: calc(100% - 1px);
+  height: inherit;
+  border-right: 2px solid #000;
+  background: #3179f5;
+}
+.tv-dt-h {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: #b8b8b8;
+}
+/* The derivatives block (DerivativesBlock.tsx), built from the details' own parts: the note beside its heading, the
+   bar of the venues' shares with its legend, and long against short drawn as the volume ratio is. */
+.tv-dt-hnote {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #707070;
+}
+.tv-dt-unit {
+  margin-left: 4px;
+  font-weight: 400;
+  color: #707070;
+}
+.tv-dt-venues,
+.tv-dt-ls {
+  display: flex;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #222;
+}
+.tv-dt-venues {
+  gap: 2px;
+  margin: 5px 0 6px;
+}
+.tv-dt-venues > span {
+  flex: 1 1 0;
+  min-width: 2px;
+  height: inherit;
+}
+.tv-dt-venuelist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+  min-height: 34px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #707070;
+}
+.tv-dt-venuelist > span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+.tv-dt-venuelist i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.tv-dt-venuelist b {
+  margin-left: auto;
+  font-weight: 400;
+  color: #b8b8b8;
+}
+.tv-dt-ls {
+  margin-top: 4px;
+}
+.tv-dt-ls[data-filled] {
+  background: #f23645;
+}
+.tv-dt-ls > span {
+  display: block;
+  box-sizing: border-box;
+  min-width: 3px;
+  max-width: calc(100% - 1px);
+  height: inherit;
+  border-right: 2px solid #000;
+  background: #22ab94;
+}
+.tv-dt-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: #b8b8b8;
+}
+.tv-dt-item > :last-child {
+  font-weight: 600;
+  text-align: right;
+}
+.tv-dt-cards {
+  display: flex;
+  flex-wrap: wrap;
+}
+.tv-dt-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: calc(33.33333% - 5.33333px);
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding-top: 4px;
+  border-radius: 4px;
+  background: #222;
+}
+.tv-dt-card:nth-child(3n + 3) {
+  margin-right: 0;
+}
+.tv-dt-card:nth-child(n + 4) {
+  margin-bottom: 0;
+}
+.tv-dt-card > :first-child {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #8c8c8c;
+}
+.tv-dt-card > :last-child {
+  padding-bottom: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #b8b8b8;
+}
+.tv-dt-card[data-tone='up'] > :first-child {
+  color: #089981;
+}
+.tv-dt-card[data-tone='down'] > :first-child {
+  color: #f23645;
+}
+.tv-dt-card[data-level='up-low'] {
+  background: rgba(34, 171, 148, 0.1);
+}
+.tv-dt-card[data-level='up-medium'] {
+  background: rgba(34, 171, 148, 0.2);
+}
+.tv-dt-card[data-level='up-high'] {
+  background: rgba(34, 171, 148, 0.3);
+}
+.tv-dt-card[data-level='down-low'] {
+  background: rgba(247, 82, 95, 0.1);
+}
+.tv-dt-card[data-level='down-medium'] {
+  background: rgba(247, 82, 95, 0.2);
+}
+.tv-dt-card[data-level='down-high'] {
+  background: rgba(247, 82, 95, 0.3);
+}
+
+/* Dialogs */
+.tv-dialog {
+  border: 1px solid rgba(140, 140, 140, 0.1);
+  border-radius: 12px;
+  /* Translucent, not blurred: the candles stay sharp behind TradingView's dialogs. */
+  background: rgba(19, 19, 19, 0.85);
+  box-shadow: 0 0 2px #000, 0 12px 40px rgba(0, 0, 0, 0.5);
+  color: var(--color-tv-dim);
+}
+
+/* On a phone a dialog fills the screen: the text of a sheet behind it must not show through its form. */
+@media (max-width: 767px) {
+  .tv-dialog {
+    background: rgb(19, 19, 19);
+  }
+}
+
+.tv-section {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--color-tv-muted);
+}
+
+.tv-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--color-tv-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-tv-dim);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.06s ease;
+}
+.tv-input:hover {
+  border-color: var(--color-tv-field);
+}
+.tv-input:focus {
+  border-color: var(--color-tv-accent);
+  outline: none;
+}
+.tv-input:disabled {
+  background: var(--color-tv-hover);
+  color: var(--color-tv-faint);
+}
+.tv-input::placeholder {
+  color: var(--color-tv-faint);
+}
+select.tv-input {
+  padding-right: 4px;
+  background: var(--color-tv-panel);
+}
+
+/* Dropdown button of the settings dialogs ("Visible on mouse over ⌄"). */
+.tv-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 34px;
+  padding: 0 4px 0 8px;
+  border: 1px solid var(--color-tv-border);
+  border-radius: 8px;
+  color: var(--color-tv-dim);
+  font-size: 14px;
+  text-align: left;
+}
+.tv-select:hover:not(:disabled) {
+  border-color: var(--color-tv-field);
+}
+.tv-select[data-open='true'] {
+  border-color: var(--color-tv-accent);
+}
+.tv-select:disabled {
+  color: var(--color-tv-faint);
+}
+
+/* Colour swatch and line-style buttons. */
+.tv-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 34px;
+  min-width: 34px;
+  padding: 4px;
+  border: 1px solid var(--color-tv-field);
+  border-radius: 8px;
+}
+.tv-swatch:hover:not(:disabled) {
+  border-color: var(--color-tv-muted);
+}
+.tv-swatch:disabled {
+  opacity: 0.4;
+}
+.tv-checker {
+  background-color: #2e2e2e;
+  background-image:
+    linear-gradient(45deg, #555 25%, transparent 25%, transparent 75%, #555 75%),
+    linear-gradient(45deg, #555 25%, transparent 25%, transparent 75%, #555 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.tv-primary,
+.tv-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: background-color 0.06s ease, border-color 0.06s ease;
+}
+.tv-primary {
+  border: 1px solid var(--color-tv-white);
+  background: var(--color-tv-white);
+  color: #000;
+}
+.tv-primary:hover:not(:disabled) {
+  border-color: #fff;
+  background: #fff;
+}
+.tv-primary:disabled {
+  border-color: var(--color-tv-border);
+  background: var(--color-tv-border);
+  color: var(--color-tv-faint);
+}
+/* TradingView's danger intent ("Clear", "Unflag"): ripe-red-500, 600 under the pointer. */
+.tv-primary.tv-danger {
+  border-color: #f23645;
+  background: #f23645;
+  color: #fff;
+}
+.tv-primary.tv-danger:hover:not(:disabled) {
+  border-color: #cc2f3c;
+  background: #cc2f3c;
+}
+.tv-secondary {
+  border: 1px solid #fff;
+  color: #fff;
+}
+.tv-secondary:hover {
+  background: var(--color-tv-hover);
+}
+.tv-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--color-tv-border);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--color-tv-dim);
+  white-space: nowrap;
+}
+.tv-quiet:hover {
+  border-color: var(--color-tv-field);
+}
+
+/* Rounded tab pills ("Indicators / Profiles"). */
+.tv-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--color-tv-line);
+  border-radius: 14px;
+  background: var(--color-tv-line);
+  color: var(--color-tv-dim);
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.tv-tab-pill:hover {
+  border-color: var(--color-tv-active);
+  background: var(--color-tv-active);
+}
+.tv-tab-pill[data-active='true'] {
+  border-color: var(--color-tv-white);
+  background: var(--color-tv-white);
+  color: #000;
+}
+
+/* Side navigation of dialogs ("Symbol / Status line / …"). */
+.tv-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: 8px;
+  color: var(--color-tv-dim);
+  font-size: 14px;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+}
+.tv-nav-item:hover {
+  background: var(--color-tv-line);
+}
+.tv-nav-item[data-active='true'] {
+  background: var(--color-tv-line);
+  color: #fff;
+  font-weight: 600;
+}
+
+.tv-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-tv-active);
+  color: var(--color-tv-dim);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tv-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-tv-border);
+  border-radius: 8px;
+  background: var(--color-tv-panel);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  font-size: 14px;
+  color: var(--color-tv-text);
+}
+
+/* Legend rows over the chart */
+/* "Symbol info": TradingView's dialog content (CSS 82542, `*-uA5wVxzo`). */
+.tv-syminfo {
+  overflow-x: hidden;
+  padding: 14px 20px 20px;
+  /* Titles and values are `--color-content-primary-neutral-bold`: cold-gray-300 in the dark theme. */
+  color: #b8b8b8;
+}
+.tv-syminfo-first {
+  margin-top: -16px;
+}
+.tv-syminfo-row {
+  display: flex;
+  flex-flow: row wrap;
+  column-gap: 12px;
+}
+.tv-syminfo-item {
+  display: flex;
+  flex-direction: column;
+  min-width: calc(50% - 6px);
+  margin-top: 16px;
+  user-select: text;
+}
+.tv-syminfo-title {
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.tv-syminfo-value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.tv-syminfo-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tv-syminfo-sep {
+  height: 1px;
+  margin-top: 16px;
+  background: #303030;
+}
+/* The line before the session block (`widgetSeparator`) and its header: the title and the text button at the two ends. */
+.tv-syminfo-sep.tv-syminfo-sep-widget {
+  margin: 16px 0;
+}
+.tv-syminfo-session-head {
+  display: flex;
+  justify-content: space-between;
+}
+/* TradingView's TextButton (CSS 5293, `*-_C3FMGUx`), small and light gray: 18px high with 14/18 text and no padding;
+   the fill under the pointer is an element behind it, 8px taller, 8px wider at the text's end and 4px at the icon's. */
+.tv-textbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 18px;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: #8c8c8c;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums lining-nums;
+  cursor: default;
+  outline: none;
+  overflow: visible;
+}
+.tv-textbtn-bg {
+  position: absolute;
+  top: -4px;
+  inset-inline: -4px -8px;
+  box-sizing: border-box;
+  height: calc(100% + 8px);
+  border-radius: 4px;
+}
+.tv-textbtn-icon {
+  z-index: 0;
+  display: inline-flex;
+  margin-inline-end: 4px;
+  overflow: hidden;
+}
+.tv-textbtn-content {
+  z-index: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+}
+@media (any-hover: hover) {
+  .tv-textbtn:hover {
+    color: #ffffff;
+  }
+  .tv-textbtn:hover .tv-textbtn-bg {
+    background-color: #222222;
+  }
+}
+.tv-textbtn:active {
+  color: #ffffff;
+}
+.tv-textbtn:active .tv-textbtn-bg {
+  background-color: #222222;
+}
+.tv-textbtn:focus-visible::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  inset-inline-start: -2px;
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  border: 2px solid #2962ff;
+  border-radius: 8px;
+  pointer-events: none;
+}
+/* TradingView's session schedule (CSS 98628, `*-zhVHCsLf`): a 30px week day, then the day as a 7px bar over 24 hours. */
+.tv-session {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 215px;
+  margin-top: 10px;
+  padding-inline-end: 15px;
+}
+.tv-session-days {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.tv-session-nowwrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline: 30px 0;
+  pointer-events: none;
+}
+.tv-session-now {
+  position: absolute;
+  top: 2px;
+  bottom: -1px;
+  width: 1px;
+  background-color: #b8b8b8;
+  outline: 1px solid #131313;
+  backface-visibility: hidden;
+}
+.tv-session-day {
+  display: flex;
+  align-items: baseline;
+}
+.tv-session-weekday {
+  width: 30px;
+  padding-top: 3px;
+  overflow: hidden;
+  color: #8c8c8c;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.tv-session-segments,
+.tv-session-marks {
+  position: relative;
+  flex: 1;
+  width: 100%;
+}
+.tv-session-marks {
+  height: 16px;
+  margin-top: 3px;
+}
+.tv-session-segments {
+  height: 7px;
+  margin: 20px 0 2px;
+  border-radius: 4px;
+}
+.tv-session-day:first-child .tv-session-segments {
+  margin-top: 0;
+}
+/* (Two classes: the tooltip rule `[data-tip] { position: relative }` must not win.) */
+.tv-session-day .tv-session-segment {
+  position: absolute;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0;
+  color: #42bda8;
+  opacity: 0.3;
+}
+/* A session that starts and ends inside the day has both ends rounded (`start` and `end`). */
+.tv-session-segment::before {
+  content: "";
+  display: flex;
+  flex: 1;
+  height: 100%;
+  min-width: 1px;
+  border-radius: 4px;
+  background-color: currentColor;
+}
+.tv-session-day[data-active] .tv-session-segment {
+  opacity: 1;
+}
+.tv-session-day[data-active] .tv-session-weekday {
+  color: #b8b8b8;
+}
+/* The ends of the session under the bar: more than 12% apart they sit centred on the two ends. */
+.tv-session-markseg {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+}
+.tv-session-mark {
+  color: #8c8c8c;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.tv-session-mark:first-child {
+  transform: translateX(-50%);
+}
+.tv-session-mark:last-child {
+  transform: translateX(50%);
+}
+.tv-session-tz {
+  width: 100%;
+  padding-top: 4px;
+  color: #8c8c8c;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+.tv-session-tz[data-large] {
+  padding-top: 8px;
+}
+
+/* The main series' legend line: TradingView's `.item.series` (CSS 31026, classes *-quatTGAC; dark theme:
+   cold-gray-200 #dbdbdb, -650 #555, -750 #303030, -800 #222, -900 #000, tv-blue-700 #1848cc).
+   The titles sit in a box with a 1px border that shows under the pointer (`withAction`) and turns blue while
+   the series is selected; each title with an action has its own highlight; the buttons (28px each) hang
+   over the values and take room only when one of them has to stay (a set flag, the eye of a hidden series). */
+.tv-lg-item {
+  --lg-btn: 28px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 13px;
+}
+.tv-lg-item.tv-lg-with-action,
+.tv-lg-item.tv-lg-selected {
+  z-index: 2;
+}
+.tv-lg-titles {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 23px;
+  max-width: fit-content;
+  min-height: 24px;
+  /* TradingView clips here (`overflow: hidden`); the texts clip themselves, and an open box lets the tooltips out. */
+  padding: 0 4px 0 1px;
+  border: 1px solid transparent;
+  border-right-width: 0;
+  font-size: 16px;
+  line-height: normal;
+  cursor: default;
+  pointer-events: auto;
+}
+.tv-lg-title {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  column-gap: 4px;
+  min-width: 23px;
+  min-height: 20px;
+  color: #dbdbdb;
+  text-align: left;
+  white-space: nowrap;
+}
+.tv-lg-title:first-child {
+  padding-left: 3px;
+}
+.tv-lg-title.tv-lg-interval {
+  min-width: auto;
+}
+.tv-lg-title.tv-lg-exchange {
+  flex: 0 3 auto;
+}
+.tv-lg-title:not(:first-child) {
+  padding-left: 12px;
+}
+.tv-lg-title:not(:first-child)::before {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  z-index: -1;
+  width: 12px;
+  height: 100%;
+  content: '\b7';
+  font-size: 16px;
+  line-height: inherit;
+  text-align: center;
+}
+.tv-lg-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+.tv-lg-text:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #2962ff;
+}
+.tv-lg-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 18px;
+}
+/* The highlight of one title (`.titleWrapper.withAction:after`). It is an element of its own here: the app's
+   tooltips are the `::after` of the hovered `[data-tip]`, and these titles and buttons have one. */
+.tv-lg-title > .tv-lg-hl {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 3px;
+  background-color: #222;
+  visibility: hidden;
+}
+.tv-lg-title:first-child > .tv-lg-hl {
+  right: -4px;
+}
+.tv-lg-title:not(:first-child) > .tv-lg-hl {
+  right: -4px;
+  left: 8px;
+}
+@media (any-hover: hover) {
+  .tv-lg-title.tv-lg-action:hover > .tv-lg-hl {
+    visibility: visible;
+  }
+}
+.tv-lg-title.tv-lg-action:active > .tv-lg-hl,
+.tv-lg-title.tv-lg-action[data-active] > .tv-lg-hl {
+  background-color: #303030;
+  visibility: visible;
+}
+.tv-lg-with-action .tv-lg-titles,
+.tv-lg-selected .tv-lg-titles {
+  border-color: #303030;
+  border-radius: 4px 0 0 4px;
+  background-color: #000 !important;
+}
+.tv-lg-buttons-wrap {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  align-self: stretch;
+  width: 0;
+  max-width: 0;
+}
+.tv-lg-flagged .tv-lg-buttons-wrap,
+.tv-lg-disabled .tv-lg-buttons-wrap {
+  width: var(--lg-btn);
+  max-width: var(--lg-btn);
+}
+/* A hidden series keeps the flag, the syncing button and the eye (three button widths, as TradingView reserves). */
+.tv-lg-disabled .tv-lg-buttons-wrap {
+  width: calc(var(--lg-btn) * 3);
+  max-width: calc(var(--lg-btn) * 3);
+}
+.tv-lg-buttons {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: 24px;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.tv-lg-flagged .tv-lg-buttons,
+.tv-lg-disabled .tv-lg-buttons {
+  opacity: 1;
+}
+.tv-lg-with-action .tv-lg-buttons,
+.tv-lg-selected .tv-lg-buttons {
+  border: 1px solid #303030;
+  border-left: 0;
+  border-radius: 0 4px 4px 0;
+  background-color: #000;
+  opacity: 1;
+  cursor: default;
+  pointer-events: auto;
+}
+.tv-lg-selected .tv-lg-titles,
+.tv-lg-selected .tv-lg-buttons {
+  border-color: #1848cc;
+}
+.tv-lg-btn {
+  position: relative;
+  z-index: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lg-btn);
+  color: #dbdbdb;
+  opacity: 0;
+}
+.tv-lg-btn:last-child {
+  margin-right: 1px;
+  border-radius: 0 4px 4px 0;
+}
+.tv-lg-btn > .tv-lg-hl {
+  position: absolute;
+  inset: 1px 0;
+  z-index: -1;
+  display: block;
+  border-radius: 2px;
+  background-color: #222;
+  visibility: hidden;
+}
+@media (any-hover: hover) {
+  .tv-lg-btn:hover > .tv-lg-hl {
+    visibility: visible;
+  }
+}
+.tv-lg-btn:active > .tv-lg-hl,
+.tv-lg-btn[data-active] > .tv-lg-hl {
+  background-color: #303030;
+  visibility: visible;
+}
+.tv-lg-with-action .tv-lg-btn,
+.tv-lg-selected .tv-lg-btn,
+.tv-lg-flagged .tv-lg-btn.tv-lg-flag,
+.tv-lg-disabled .tv-lg-btn.tv-lg-flag,
+.tv-lg-disabled .tv-lg-btn.tv-lg-eye {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+}
+/* The flag: TradingView's 12px marker, #555 until it is set (its `uiMarker`), then the flag's colour. */
+.tv-lg-flag svg {
+  width: 12px;
+  height: 12px;
+  margin-top: -1px;
+  color: #555;
+}
+.tv-lg-flag[data-color] svg {
+  color: var(--flag);
+}
+@media (any-hover: hover) {
+  .tv-lg-flag:hover svg {
+    color: #8c8c8c;
+  }
+  .tv-lg-flag[data-color]:hover svg {
+    color: var(--flag-hover);
+  }
+}
+.tv-lg-disabled .tv-lg-title {
+  color: #555;
+}
+/* TradingView's touch mode (its `trackingModeIsAvailable`, a mobile device): the buttons are 44px wide and the
+   titles 26px high. */
+@media (any-hover: none) {
+  .tv-lg-item {
+    --lg-btn: 44px;
+    min-height: 26px;
+  }
+  .tv-lg-titles {
+    height: 26px;
+    min-height: 26px;
+    line-height: 25px;
+  }
+  .tv-lg-buttons {
+    height: 26px;
+  }
+}
+
+.tv-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 24px;
+  color: var(--color-tv-dim);
+}
+.tv-legend-btn:hover {
+  background: var(--color-tv-active);
+  color: #fff;
+}
+.tv-legend-btn:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.tv-legend-btn:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+/* Hover tooltips (mouse only) */
+@media (hover: hover) {
+  [data-tip] {
+    position: relative;
+  }
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 80;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #303030;
+    color: #f2f2f2;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    animation: tv-tip-in 0.1s ease 0.6s forwards;
+  }
+  [data-tip][data-tip-side='right']:hover::after {
+    top: 50%;
+    left: calc(100% + 6px);
+    transform: translateY(-50%);
+  }
+  [data-tip][data-tip-side='left']:hover::after {
+    top: 50%;
+    left: auto;
+    right: calc(100% + 6px);
+    transform: translateY(-50%);
+  }
+  [data-tip][data-tip-side='top']:hover::after {
+    top: auto;
+    bottom: calc(100% + 4px);
+  }
+  [data-tip][data-tip-side='bottom-end']:hover::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  [data-tip][data-tip-side='bottom-start']:hover::after {
+    left: 0;
+    transform: none;
+  }
+  [data-tip][data-tip-side='top-end']:hover::after {
+    top: auto;
+    bottom: calc(100% + 4px);
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  [data-tip][data-tip-side='top-start']:hover::after {
+    top: auto;
+    bottom: calc(100% + 4px);
+    left: 0;
+    transform: none;
+  }
+}
+
+@keyframes tv-tip-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tv-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-tv-active);
+  border-top-color: var(--color-tv-dim);
+  border-radius: 50%;
+  animation: tv-spin 0.7s linear infinite;
+}
+
+/* The Lightweight Charts attribution logo sits where TradingView's own logo does. */
+#tv-attr-logo {
+  left: 12px !important;
+  bottom: 8px !important;
+}
+
+/* Left toolbar flyouts (ref/tv/auth 25-32): 40px rows with a 28px icon, the name, the shortcut and the favourite star. */
+.tv-tool-row {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  white-space: nowrap;
+  color: var(--color-tv-dim);
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+.tv-tool-row:hover,
+.tv-tool-row:focus-visible {
+  background: var(--color-tv-hover);
+}
+.tv-tool-row[data-active='true'] {
+  background: var(--color-tv-white);
+  color: #000;
+}
+
+/* Floating drawing toolbar (ref/tv/auth 37): 38px buttons on #131313, radius 6, TradingView's two shadows. */
+.tv-float-bar {
+  position: absolute;
+  z-index: 21;
+  display: flex;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--color-tv-panel);
+  box-shadow:
+    0 0 2px #000,
+    0 3px 9px #000;
+  color: var(--color-tv-dim);
+  font-size: 14px;
+  user-select: none;
+  touch-action: none;
+}
+.tv-float-btn {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  min-width: 38px;
+  color: var(--color-tv-dim);
+  isolation: isolate;
+}
+.tv-float-btn::before {
+  content: '';
+  position: absolute;
+  inset: 3px 2px;
+  z-index: -1;
+  border-radius: 6px;
+}
+.tv-float-btn:hover:not(:disabled)::before,
+.tv-float-btn[data-open='true']::before {
+  background: var(--color-tv-hover);
+}
+.tv-float-btn:active:not(:disabled)::before {
+  background: var(--color-tv-active);
+}
+.tv-float-btn:disabled {
+  opacity: 0.4;
+}
+
+/* Object tree (ref/tv/auth 52-53): 38px rows, 28px icon, the row actions on hover. */
+.tv-tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  padding: 0 8px 0 22px;
+  font-size: 14px;
+  color: var(--color-tv-dim);
+  text-align: left;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+.tv-tree-row:hover {
+  background: var(--color-tv-hover);
+}
+.tv-tree-row[data-selected='true'] {
+  background: #142e61;
+}
+.tv-tree-row[data-dim='true'] > .tv-tree-title,
+.tv-tree-row[data-dim='true'] > .tv-icon {
+  opacity: 0.45;
+}
+.tv-tree-action {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  border-radius: 4px;
+  color: #808080;
+}
+.tv-tree-action:hover {
+  background: var(--color-tv-active);
+  color: #fff;
+}
+.tv-tree-row:hover .tv-tree-action,
+.tv-tree-action[data-on='true'] {
+  display: flex;
+}
+.tv-tree-action[data-on='true'] {
+  color: var(--color-tv-dim);
+}
+
+/* Drawing settings dialog (ref/tv/auth 42-45): underlined tabs, 34px controls on a 50px pitch. */
+.tv-utab {
+  position: relative;
+  flex: none;
+  height: 32px;
+  padding-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-tv-dim);
+  white-space: nowrap;
+}
+.tv-utab:hover {
+  color: #fff;
+}
+.tv-utab[aria-selected='true'] {
+  color: #fff;
+}
+.tv-utab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-tv-white);
+}
+.tv-toggle-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-tv-border);
+  border-radius: 8px;
+  color: var(--color-tv-dim);
+}
+.tv-toggle-btn:hover {
+  border-color: var(--color-tv-field);
+}
+.tv-toggle-btn[aria-pressed='true'] {
+  border-color: var(--color-tv-white);
+  background: var(--color-tv-white);
+  color: #000;
+}
+
+/* Phones: bigger touch targets, and 16px fields so iOS does not zoom on focus. */
+@media (max-width: 767px) {
+  .tv-input {
+    height: 40px;
+    font-size: 16px;
+  }
+  .tv-menu-item {
+    min-height: 40px;
+  }
+  .tv-primary,
+  .tv-secondary,
+  .tv-quiet,
+  .tv-select {
+    height: 40px;
+  }
+}
+}

@@ -1,0 +1,60 @@
+{
+  "name": "openview-crypto",
+  "version": "1.0.0",
+  "description": "Professional Crypto Charting Platform with TradingView-like UI, Unlimited Indicators, Multi-Chart Grid, and Intraday Market Replay",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run lint -- --quiet && tsc && vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "alerts": "node server/alerts/main.ts",
+    "test": "node --test server/alerts/test/*.test.ts server/gate/test/*.test.ts tests/drawings/*.test.ts tests/chart/*.test.ts",
+    "gate": "node server/gate/main.ts",
+    "invites": "node server/gate/cli.ts invites",
+    "check:server": "tsc -p server/tsconfig.json",
+    "lint": "test -x tools/lint/node_modules/.bin/eslint || { echo 'ESLint is not installed here: npm install --ignore-scripts --prefix tools/lint (in a worktree, link tools/lint/node_modules of the main checkout)' >&2; exit 1; }; tools/lint/node_modules/.bin/eslint ."
+  },
+  "keywords": [
+    "tradingview",
+    "tradingview-alternative",
+    "open-source-tradingview",
+    "crypto-charts",
+    "technical-analysis",
+    "market-replay",
+    "bar-replay",
+    "volume-profile",
+    "smart-money-concepts",
+    "ict-trading",
+    "order-blocks",
+    "fair-value-gap",
+    "klinecharts",
+    "trading-gym",
+    "backtesting",
+    "order-flow",
+    "binance",
+    "electron"
+  ],
+  "author": "Hubert Piotrowski",
+  "license": "MIT",
+  "dependencies": {
+    "klinecharts": "^10.0.4",
+    "lightweight-charts": "^5.3.0",
+    "lucide-react": "^1.57.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^44.7.2",
+    "jsqr": "^1.4.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  }
+}

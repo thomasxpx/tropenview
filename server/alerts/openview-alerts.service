@@ -1,0 +1,22 @@
+[Unit]
+Description=OpenView alerts (price watcher + Telegram; REST on 0.0.0.0:3010, LAN) - ~/Projects/openview/server/alerts
+After=network-online.target
+
+[Service]
+# Node 24 runs the TypeScript sources as they are: no build step, no dependencies.
+# The Telegram bot token is not in this unit: the service reads TELEGRAM_BOT_TOKEN from ~/.local/share/openview/.env at start.
+WorkingDirectory=%h/Projects/openview
+ExecStart=%h/.brv-cli/bin/node server/alerts/main.ts
+Environment=OPENVIEW_ALERTS_PORT=3010
+Environment=OPENVIEW_ALERTS_APP_URL=http://192.168.1.100:3000
+# Chat id 0 is the test chat: recorded as sent, never sent (ui-check and trials use it).
+Environment=OPENVIEW_ALERTS_DRYRUN_CHATS=0
+# OPENVIEW_PUBLIC_URL=https://… once the tunnel has an address: the link in a message and the QR of a code name it.
+EnvironmentFile=-%h/.config/openview/online.env
+# What it writes (accounts, alerts) is for this user alone.
+UMask=0077
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

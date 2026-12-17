@@ -1,0 +1,20 @@
+[Unit]
+Description=OpenView gate (invite links; serves dist/ and passes /api on to :3010; the tunnel points at :3020) - ~/Projects/openview/server/gate
+After=network-online.target openview-alerts.service
+Wants=openview-alerts.service
+
+[Service]
+# Node 24 runs the TypeScript sources as they are: no build step, no dependencies.
+# No secret is in this unit: the gate derives its proof from OPENVIEW_SYNC_KEY in ~/.local/share/openview/.env, as the box service does.
+WorkingDirectory=%h/Projects/openview
+ExecStart=%h/.brv-cli/bin/node server/gate/main.ts
+Environment=OPENVIEW_GATE_PORT=3020
+# OPENVIEW_PUBLIC_URL=https://… once the tunnel has an address (the same file is read by openview-alerts.service).
+EnvironmentFile=-%h/.config/openview/online.env
+UMask=0077
+NoNewPrivileges=yes
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
